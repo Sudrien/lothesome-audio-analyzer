@@ -10,6 +10,7 @@
 #include "application_config.h"
 #include "asset_manager.h"
 #include "backlight.h"
+#include "exit_card.h"
 #include "base_viewmodel.h"
 #include "help_popup.h"
 #include "linux_input.h"
@@ -136,9 +137,11 @@ public:
         : view_model_(view_model),
           settings_(settings),
           toast_(std::make_unique<view::widgets::Toast>(lv_layer_top(), view_model, assets)),
-          help_popup_(std::make_unique<view::widgets::HelpPopup>(lv_layer_top(), view_model, assets)) {
+          help_popup_(std::make_unique<view::widgets::HelpPopup>(lv_layer_top(), view_model, assets)),
+          exit_card_(std::make_unique<view::widgets::ExitCard>(lv_layer_top(), assets, [] { return std::string(_("Hold ESC for 3s to exit.")); })) {
         toast_->build();
         help_popup_->build();
+        exit_card_->build();
         platform::set_global_key_listener(global_key_listener, this);
         platform::set_key_release_listener(key_release_listener, this);
     }
@@ -162,6 +165,18 @@ public:
 
 private:
     bool handle_key(uint32_t key, bool long_pressed) {
+        // ESC is the card's, on every page: held 3 s it exits, and a tap is
+        // escape()'s when it is let go.
+        if (key == LV_KEY_ESC && long_pressed) {
+            if (exit_card_->holding()) {
+                view_model_.request_quit();
+            }
+            return true;
+        }
+        if (!long_pressed && key != platform::kKeyPrintScreen && exit_card_->press(key)) {
+            return true;
+        }
+
         if (key == platform::kKeyPrintScreen) {
             if (!long_pressed) {
                 const auto result = platform::screenshot::capture_active_screen();
@@ -209,23 +224,12 @@ private:
         }
 
         if (help_popup_->visible()) {
-            if (key == LV_KEY_ESC && !long_pressed) {
-                help_popup_->hide();
-            }
             return true;
         }
 
         const auto page = view_model_.current_page();
         if (key >= '4' && key <= '8') {
             return false;   /* the nav bar's, on every page */
-        }
-
-        /* Off the analyzer, ESC goes back to it, at once. */
-        if (page != model::AppPage::Analyzer && key == LV_KEY_ESC) {
-            if (!long_pressed) {
-                view_model_.show_page(model::AppPage::Analyzer);
-            }
-            return true;
         }
 
         /* The settings: up and down choose, Enter changes. */
@@ -243,34 +247,44 @@ private:
             return true;
         }
 
-        /* ESC held 3 s exits; Enter held 3 s resets the meter -- a hold,
-         * not a press, as the Tab5's half-second touch, so no stray key
-         * wipes a measurement. Each says so while it is held. */
-        if (key != LV_KEY_ESC && key != LV_KEY_ENTER) {
+        /* Enter held 3 s resets the meter -- a hold, not a press, as the
+         * Tab5's half-second touch, so no stray key wipes a measurement.
+         * It says so while it is held. */
+        if (key != LV_KEY_ENTER) {
             return true;    /* no other key does anything here */
         }
         if (long_pressed) {
             if (held_key_ == key) {
                 toast_->hide();
-                if (key == LV_KEY_ESC) {
-                    view_model_.request_quit();
-                } else {
-                    view_model_.request_reset();
-                    toast_->show(_("Meter reset"), view::widgets::ToastTone::Success, 1600);
-                }
+                view_model_.request_reset();
+                toast_->show(_("Meter reset"), view::widgets::ToastTone::Success, 1600);
                 held_done_ = true;
             }
             return true;
         }
         held_key_ = key;
         held_done_ = false;
-        const auto parts = split_at_s(key == LV_KEY_ESC ? _("Hold %s to exit") : _("Hold %s to reset the meter"));
-        toast_->show_persistent_highlighted(parts.first, key == LV_KEY_ESC ? "ESC" : "ENTER", parts.second,
+        const auto parts = split_at_s(_("Hold %s to reset the meter"));
+        toast_->show_persistent_highlighted(parts.first, "ENTER", parts.second,
                                             view::widgets::ToastTone::Warning);
         return true;
     }
 
+    /* ESC tapped: out of help, or back to the analyzer. */
+    void escape() {
+        if (help_popup_->visible()) {
+            help_popup_->hide();
+        } else if (view_model_.current_page() != model::AppPage::Analyzer) {
+            view_model_.show_page(model::AppPage::Analyzer);
+        } else {
+            exit_card_->tell();    /* nowhere else to go */
+        }
+    }
+
     void handle_release(uint32_t key) {
+        if (key == LV_KEY_ESC && exit_card_->release()) {
+            escape();
+        }
         if (key != held_key_) {
             return;
         }
@@ -297,6 +311,7 @@ private:
     SettingsPage& settings_;
     std::unique_ptr<view::widgets::Toast> toast_;
     std::unique_ptr<view::widgets::HelpPopup> help_popup_;
+    std::unique_ptr<view::widgets::ExitCard> exit_card_;
     uint32_t held_key_{0};
     bool held_done_{false};
 };

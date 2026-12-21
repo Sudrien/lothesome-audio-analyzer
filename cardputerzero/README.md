@@ -112,7 +112,8 @@ language, the same five on every page; the page's own key is lit.
 | 7 | LAeq: the meter page, and from it back |
 | 8 | Settings, and from them back |
 | Hold Enter 3 s | Reset the meter, on the analyzer and the meter page. A press alone does not, so a stray key can't wipe a measurement |
-| Hold ESC 3 s | Exit, from the analyzer. From another page ESC goes back to it |
+| Hold ESC 3 s | Exit, from any page, typing or help included. Half a second in, a card says so; let go before the 3 s, nothing happens |
+| ESC | Back to the analyzer; on it, shows the card |
 | F X, Fn + arrows | Scroll the meter page; choose a setting, Enter changes it |
 | HELP | The keys, on screen |
 | PrtSc | Screenshot to `~/Pictures/Screenshots` |

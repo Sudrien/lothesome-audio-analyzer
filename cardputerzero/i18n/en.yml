@@ -50,9 +50,9 @@ en:
     # view/widgets/help_popup.cpp
     "HOLD ESC 3 s": ~
     # app/app.cpp
-    "Hold %s to exit": ~
-    # app/app.cpp
     "Hold %s to reset the meter": ~
+    # app/app.cpp
+    "Hold ESC for 3s to exit.": ~
     # view/widgets/help_popup.cpp
     "Keyboard help": ~
     # view/widgets/help_popup.cpp
