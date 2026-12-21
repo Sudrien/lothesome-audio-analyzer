@@ -477,6 +477,11 @@ add_executable(usb_switch_check tools/usb_switch_check.cpp "${CMAKE_CURRENT_SOUR
 target_include_directories(usb_switch_check PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src/platform")
 add_test(NAME usb_switch COMMAND usb_switch_check "${CMAKE_CURRENT_BINARY_DIR}/usb_switch_trees")
 
+# The brightness keys' steps, on plain files.
+add_executable(backlight_check tools/backlight_check.cpp "${CMAKE_CURRENT_SOURCE_DIR}/src/platform/backlight.cpp")
+target_include_directories(backlight_check PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src/platform")
+add_test(NAME backlight COMMAND backlight_check "${CMAKE_CURRENT_BINARY_DIR}")
+
 # ====================================================
 # Platform sources
 # ====================================================

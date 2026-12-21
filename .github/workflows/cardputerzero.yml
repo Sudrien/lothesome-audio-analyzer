@@ -66,11 +66,11 @@ jobs:
 
       # Every program a test runs is built here: ctest does not build them,
       # and a test whose program is missing fails as Not Run (0014).
-      - name: Test the analyzer and the USB switch
+      - name: Test the analyzer, the USB switch and the brightness keys
         run: |
           cmake --version | head -1
           cmake --preset linux-x86-64
-          cmake --build --preset linux-x86-64-rel --target lothesome_check usb_switch_check
+          cmake --build --preset linux-x86-64-rel --target lothesome_check usb_switch_check backlight_check
           ctest --test-dir build/linux-x86-64 -C Release --output-on-failure
 
   package:

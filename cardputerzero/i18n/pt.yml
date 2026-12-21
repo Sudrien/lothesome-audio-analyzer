@@ -19,6 +19,10 @@ pt:
     "Back to the analyzer": "Voltar ao analisador"
     # view/widgets/help_popup.cpp
     "Bars, 1/3 octave, waterfall": "Barras, 1/3 oitava, cascata"
+    # app/app.cpp
+    "Brightness %d%%": "Brilho %d%%"
+    # app/app.cpp
+    "Cannot change the brightness": "Não é possível alterar o brilho"
     # view/widgets/help_popup.cpp
     "Change": "Mudar"
     # view/widgets/help_popup.cpp

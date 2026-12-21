@@ -9,6 +9,7 @@
 #include "analyzer_controller.h"
 #include "application_config.h"
 #include "asset_manager.h"
+#include "backlight.h"
 #include "base_viewmodel.h"
 #include "help_popup.h"
 #include "linux_input.h"
@@ -173,6 +174,23 @@ private:
                     LOG_WARN("screenshot failed: {}", result.error);
                     toast_->show(tr::format(_("Screenshot failed: %s"), result.error.c_str()),
                                  view::widgets::ToastTone::Error, 3200);
+                }
+            }
+            return true;
+        }
+
+        // The keyboard's brightness keys, on every page, help and text being
+        // typed included: the launcher stops reading them while an app runs.
+        if (key == platform::kKeyBrightnessDown || key == platform::kKeyBrightnessUp) {
+            if (!long_pressed) {
+                std::string error;
+                const int percent = platform::step_brightness(
+                    platform::backlight_directory(), key == platform::kKeyBrightnessUp ? 1 : -1, error);
+                if (percent >= 0) {
+                    toast_->show(tr::format(_("Brightness %d%%"), percent), view::widgets::ToastTone::Default, 1200);
+                } else {
+                    LOG_WARN("brightness: {}", error);
+                    toast_->show(_("Cannot change the brightness"), view::widgets::ToastTone::Error, 3200);
                 }
             }
             return true;
@@ -414,7 +432,8 @@ int Application::run() {
 #if USE_DESKTOP
     /* LOTHESOME_KEYS (simulator only): keys typed one every 400 ms from
      * the start. Plain characters as themselves; \n Enter, \N Enter held,
-     * \e ESC, \h HELP, \d down, \u up, \w a pause. */
+     * \e ESC, \h HELP, \d down, \u up, \+ \- the brightness keys, \w a
+     * pause. */
     std::string keys = std::getenv("LOTHESOME_KEYS") ? std::getenv("LOTHESOME_KEYS") : "";
     size_t key_at = 0;
     uint32_t next_key = lv_tick_get() + 1000;
@@ -451,6 +470,8 @@ int Application::run() {
                     case 'h': k = platform::kKeyHelp; break;
                     case 'd': k = LV_KEY_DOWN; break;
                     case 'u': k = LV_KEY_UP; break;
+                    case '+': k = platform::kKeyBrightnessUp; break;
+                    case '-': k = platform::kKeyBrightnessDown; break;
                     default: k = 0; break;
                 }
             }

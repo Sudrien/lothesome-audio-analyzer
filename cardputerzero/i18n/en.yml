@@ -19,6 +19,10 @@ en:
     "Back to the analyzer": ~
     # view/widgets/help_popup.cpp
     "Bars, 1/3 octave, waterfall": ~
+    # app/app.cpp
+    "Brightness %d%%": ~
+    # app/app.cpp
+    "Cannot change the brightness": ~
     # view/widgets/help_popup.cpp
     "Change": ~
     # view/widgets/help_popup.cpp

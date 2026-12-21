@@ -19,6 +19,10 @@ es:
     "Back to the analyzer": "Volver al analizador"
     # view/widgets/help_popup.cpp
     "Bars, 1/3 octave, waterfall": "Barras, 1/3 octava, cascada"
+    # app/app.cpp
+    "Brightness %d%%": "Brillo %d %%"
+    # app/app.cpp
+    "Cannot change the brightness": "No se puede cambiar el brillo"
     # view/widgets/help_popup.cpp
     "Change": "Cambiar"
     # view/widgets/help_popup.cpp

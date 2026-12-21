@@ -116,6 +116,7 @@ language, the same five on every page; the page's own key is lit.
 | F X, Fn + arrows | Scroll the meter page; choose a setting, Enter changes it |
 | HELP | The keys, on screen |
 | PrtSc | Screenshot to `~/Pictures/Screenshots` |
+| Fn + U, Fn + I | Screen dimmer, brighter, on every page: 10 to 100 % in tens, as the launcher's; held, it goes on. The launcher's own setting is not changed, and comes back at the next start of the device |
 
 ## Configuration
 
@@ -162,7 +163,9 @@ In the simulator:
   repository's.
 - `LOTHESOME_KEYS` types keys, one every 400 ms from a second after start
   (`\n` Enter, `\N` Enter held, `\e` ESC, `\h` HELP, `\u` `\d` up and
-  down, `\w` a pause).
+  down, `\+` `\-` the brightness keys, `\w` a pause).
+- `LOTHESOME_BACKLIGHT=<dir>`, with `brightness` and `max_brightness` in it,
+  stands in for the backlight's.
 - `LOTHESOME_SCREENSHOT_AFTER_MS=<ms>` takes a screenshot that long after
   start and quits.
 
