@@ -1668,6 +1668,23 @@ listing staged as `czdev` stages it -- screenshots and icon beside
 the same error as `czdev`. *Not checked:* `czdev publish` itself, and the
 uniqueness of the title and share code, which needs the store's packages.
 
+### 0068 -- a -suffix tag is a prerelease
+
+A `v0.3.0-pre1` tag made a full release, which GitHub showed as the
+latest: neither main.yml nor cardputerzero.yml said otherwise.
+Both do now. One would not be enough: whichever finishes first makes the
+release, and if the other then failed it would stay as made.
+
+The CardputerZero's package was 0.3.0-pre1, which is after 0.3.0 to apt,
+so who had it was never offered 0.3.0. It is 0.3.0~pre1 now, before it, as
+Defeatist Music Player's; its file keeps its name, as GitHub changes a ~.
+The template's validator takes a ~ too.
+
+*Checked:* the workflow's own version step for v0.9.0-pre1, the arm64
+package built with it (0.9.0~pre1), and the validator; `dpkg
+--compare-versions` puts it before 0.9.0. *Not checked:* the workflows on
+GitHub.
+
 ## The `umode` branch
 
 The analyzer built for a box. It runs in RISC-V user mode, in one block

@@ -229,7 +229,8 @@ build it inside this repository.
 Or let GitHub build it: `.github/workflows/cardputerzero.yml` runs on a
 `v*` tag, testing and packaging the app and adding the `.deb` to that
 tag's release beside the Tab5 firmware -- Errant Moving Map's workflow,
-renamed. The package's version is the tag's.
+renamed. The package's version is the tag's; a suffix is a prerelease, on
+GitHub and to apt (`v0.3.0-pre1` is `0.3.0~pre1`, which `0.3.0` replaces).
 
 `czdev publish` (m5stack/CardputerZero-AppBuilder), from this
 directory, takes the `.deb` and the `store` section of
