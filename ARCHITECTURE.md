@@ -1754,6 +1754,15 @@ its key with it: Defeatist Music Player's watch on `/dev/input`.
 on pipes for devices, also not as root; the simulator and the arm64 package
 build. *Not checked:* a CardputerZero, or which keys go on page by page there.
 
+### 0073 -- the nav bar's buttons out of the simulator's key group
+
+In the simulator ENTER tapped on the analyzer changed the view: buttons join
+the keypad's default group, and ENTER let go clicks the focused one, key 4's.
+Ipdoit's 78fcb27 and Updoit's f2d388f found it. The device has no group, so it
+was the simulator's alone.
+
+*Checked:* the simulator under Xvfb, ENTER tapped twice, before and after.
+
 ## The `umode` branch
 
 The analyzer built for a box. It runs in RISC-V user mode, in one block
