@@ -144,9 +144,11 @@ public:
         exit_card_->build();
         platform::set_global_key_listener(global_key_listener, this);
         platform::set_key_release_listener(key_release_listener, this);
+        platform::set_repeat_filter(repeat_filter, this);
     }
 
     ~ShortcutController() {
+        platform::set_repeat_filter(nullptr, nullptr);
         platform::clear_key_release_listener(key_release_listener, this);
         platform::clear_global_key_listener(global_key_listener, this);
     }
@@ -293,6 +295,16 @@ private:
         }
         held_key_ = 0;
         held_done_ = false;
+    }
+
+    /* What goes on while held: up and down. */
+    bool repeats(uint32_t key) const {
+        return key == LV_KEY_UP || key == LV_KEY_DOWN || key == 'f' || key == 'F' || key == 'x' || key == 'X';
+    }
+
+    static bool repeat_filter(uint32_t key, void* user_data) {
+        const auto* controller = static_cast<const ShortcutController*>(user_data);
+        return controller && controller->repeats(key);
     }
 
     static bool global_key_listener(uint32_t key, const char*, bool long_pressed, void* user_data) {
