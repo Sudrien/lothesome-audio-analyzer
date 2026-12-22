@@ -1720,6 +1720,21 @@ tapped, held 2.6 s (still running) and 3.4 s (gone), on the
 analyzer and the settings, in English and French; ctest. *Not checked:* a
 CardputerZero.
 
+### 0071 -- Noto Sans CJK and AlibabaPuHuiTi, depended on
+
+The CardputerZero's package named no font, and without Noto Sans CJK its
+Chinese and Japanese were boxes. It depends on `fonts-noto-cjk` now, and on
+`applaunch`, the launcher, as no Debian package has AlibabaPuHuiTi.
+
+`asset_manager.cpp` asked the device for Noto's Medium, which is in Debian's
+`fonts-noto-cjk-extra`; it takes Bold, which `fonts-noto-cjk` has, where
+there is no Medium, and AlibabaPuHuiTi where there is no Noto.
+
+*Checked:* the
+loader is Errant Moving Map's line for line, which was run in its simulator
+with each set of fonts; the arm64 package builds, with both in Depends, and passes the
+validator. *Not checked:* a CardputerZero.
+
 ## The `umode` branch
 
 The analyzer built for a box. It runs in RISC-V user mode, in one block

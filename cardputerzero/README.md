@@ -173,7 +173,9 @@ In the simulator:
 `LANG=ja_JP.UTF-8 ./lothesome_analyzer` shows a language, unless the
 config has chosen one. The simulator
 draws text in the device's font, Noto Sans CJK, where the desktop has it
-(`sudo apt install fonts-noto-cjk`).
+(`sudo apt install fonts-noto-cjk`). The package depends on it, and on
+`applaunch`, the launcher, whose AlibabaPuHuiTi is used where Noto is not
+found.
 
 ### Translations
 
